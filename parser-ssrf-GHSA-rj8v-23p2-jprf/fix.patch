@@ -1,0 +1,24 @@
+# Remove URL parser differential by validating with urllib3.util.parse_url() instead. 
+diff --git a/app/server/fireshare/api/game.py b/app/server/fireshare/api/game.py
+index ec27b25..7e8e7c6 100644
+--- a/app/server/fireshare/api/game.py
++++ b/app/server/fireshare/api/game.py
+@@ -84,15 +84,15 @@ def update_game_asset(steamgriddb_id):
+     if not url:
+         return Response(status=400, response='url is required.')
+ 
+-    from urllib.parse import urlparse
++    from urllib3.util import parse_url
+     _ALLOWED_STEAMGRIDDB_HOSTS = {
+         'cdn2.steamgriddb.com',
+         'cdn.steamgriddb.com',
+         'steamgriddb.com',
+     }
+     try:
+-        parsed = urlparse(url)
+-        if parsed.scheme not in ('https',) or parsed.hostname not in _ALLOWED_STEAMGRIDDB_HOSTS:
++        parsed = parse_url(url)
++        if parsed.scheme not in ('https',) or parsed.host not in _ALLOWED_STEAMGRIDDB_HOSTS:
+             return Response(status=400, response='url must be a SteamGridDB asset URL.')
+     except Exception:
+         return Response(status=400, response='Invalid url.')

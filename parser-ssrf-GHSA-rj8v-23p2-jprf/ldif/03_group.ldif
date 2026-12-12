@@ -1,0 +1,11 @@
+# testuser has admin permissions
+dn: cn=special-admins,ou=groups,dc=example,dc=org
+objectClass: groupOfNames
+cn: special-admins
+member: uid=testuser,ou=users,dc=example,dc=org
+
+# testuser2 has user permissions
+dn: cn=special-users,ou=groups,dc=example,dc=org
+objectClass: groupOfNames
+cn: special-users
+member: uid=testuser2,ou=users,dc=example,dc=org

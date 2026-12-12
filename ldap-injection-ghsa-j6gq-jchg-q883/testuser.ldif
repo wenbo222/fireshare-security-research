@@ -1,0 +1,6 @@
+dn: uid=testuser,dc=example,dc=org
+objectClass: inetOrgPerson
+cn: Test User
+sn: User
+uid: testuser
+userPassword: testpassword
